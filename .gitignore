@@ -1,15 +1,24 @@
-# Ignore specific folders (like node modules or build files)
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Node and build directories
 node_modules/
 target/
 dist/
 
-# Ignore environment variables / secrets
+# Environment variables and secrets
 .env
 *.pem
 
-# Ignore OS-specific system files
+# OS-specific files
 .DS_Store
 Thumbs.db
 
-# Ignore all log files
+# Log files
 *.log

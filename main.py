@@ -2,6 +2,7 @@ from pages.image_explorer import ImageExplorerPage
 from pages.dataset_manager import DatasetManagerPage
 from pages.annotation_studio import AnnotationStudioPage
 from pages.dataset_quality_audit import DatasetQualityAuditPage
+from pages.detection_mode import DetectionMode
 import sys
 
 from PySide6.QtWidgets import (
@@ -31,7 +32,8 @@ class VisionGuardStudio(QMainWindow):
         self.image_explorer = image_explorer
         self.dataset_manager = dataset_manager
         self.annotation_studio = annotation_studio
-        self.dataset_quality_audit = self.dataset_quality_audit
+        self.dataset_quality_audit = dataset_quality_audit
+        self.detection_mode = detection_mode
 
         # 3. Main layout
         main_layout = QHBoxLayout()
@@ -73,6 +75,9 @@ class VisionGuardStudio(QMainWindow):
         self.quality_audit_button.clicked.connect(self.show_dataset_quality_audit)
         self.sidebar_layout.addWidget(self.quality_audit_button)
 
+        self.detection_button.clicked.connect(
+        lambda: self.stack.setCurrentWidget(
+        self.detection_page))
         self.sidebar_layout.addStretch()
 
         # 6. Workspace
@@ -83,6 +88,7 @@ class VisionGuardStudio(QMainWindow):
         self.workspace.addWidget(self.dataset_manager)
         self.workspace.addWidget(self.annotation_studio)
         self.workspace.addWidget(self.dataset_quality_audit)
+        self.workspace.addWidget(self.detection_mode.py)
 
         main_layout.addWidget(self.workspace, 1)
 
@@ -111,6 +117,7 @@ class VisionGuardStudio(QMainWindow):
 # APPLICATION ENTRY POINT
 # ==========================================
 
+
 if __name__ == "__main__":
 
     app = QApplication(sys.argv)
@@ -122,8 +129,10 @@ if __name__ == "__main__":
     # Create page objects
     dashboard = DashboardPage()
     image_explorer = ImageExplorerPage()
-    dataset_manager = DatasetManagerPage
-    annotation_studio = AnnotationStudioPage
+
+    dataset_manager = DatasetManagerPage()
+    annotation_studio = AnnotationStudioPage()
+
     dataset_quality_audit = DatasetQualityAuditPage()
 
     # Create main application window
@@ -133,7 +142,6 @@ if __name__ == "__main__":
         dataset_manager,
         annotation_studio,
         dataset_quality_audit
-
     )
 
     window.show()

@@ -486,3 +486,4 @@ class DatasetQualityAuditPage(QWidget):
                 "Dataset Structure Not Found",
                 "No supported train, valid or test image folders were found."
             )
+            

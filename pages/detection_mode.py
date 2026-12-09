@@ -10,7 +10,10 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 
-from ultralytics import YOLO
+try:
+    from ultralytics import YOLO
+except ImportError:
+    YOLO = None
 
 
 class DetectionMode(QWidget):
@@ -110,6 +113,15 @@ class DetectionMode(QWidget):
         layout.addStretch()
 
     def load_model(self):
+
+        if YOLO is None:
+            QMessageBox.warning(
+                self,
+                "Inference Dependency Missing",
+                "Detection Mode requires Ultralytics. Install the application "
+                "requirements, then restart VisionGuard Studio.",
+            )
+            return
 
         model_path, _ = QFileDialog.getOpenFileName(
             self,

@@ -1,30 +1,4 @@
 
-try:
-    from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel
-except ImportError as exc:
-    raise ImportError(
-        "DashboardPage requires PySide6. Install it in the active environment "
-        "with: python -m pip install PySide6"
-    ) from exc
-
-
-class DashboardPage(QWidget):
-
-    def __init__(self, parent=None):
-        super().__init__(parent)
-
-        self.init_ui()
-
-    def init_ui(self):
-        # Main dashboard layout
-        self.layout = QVBoxLayout(self)
-
-        # Dashboard heading
-        self.title_label = QLabel("VisionGuard Overview")
-
-        self.layout.addWidget(self.title_label)
-
-
 from PySide6.QtWidgets import (
     QWidget,
     QVBoxLayout,
